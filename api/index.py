@@ -419,12 +419,19 @@ app.add_middleware(
 )
 
 
+# Every endpoint is registered twice: once with the /api prefix and once
+# without. Locally (uvicorn, and Vite's proxy) the prefix is present. On Vercel
+# the vercel.json rewrite sends /api/(.*) to this file, and whether the function
+# is handed the original path or the rewritten one is a platform detail we
+# can't pin down from here — registering both makes the routing work either way.
 @app.get("/api/health")
+@app.get("/health")
 async def health() -> Dict[str, str]:
     return {"status": "ok"}
 
 
 @app.get("/api/info")
+@app.get("/info")
 async def info_endpoint(request: Request, url: str = Query(default="")) -> Any:
     parsed = parse_instagram_url(url)
     if not parsed:
@@ -482,6 +489,7 @@ async def info_endpoint(request: Request, url: str = Query(default="")) -> Any:
 
 
 @app.get("/api/download")
+@app.get("/download")
 async def download_endpoint(
     request: Request,
     url: str = Query(default=""),
@@ -571,7 +579,13 @@ async def download_endpoint(
     return StreamingResponse(body(), media_type="video/mp4", headers=headers)
 
 
-@app.get("/api/{path:path}")
-async def unknown_route(path: str) -> JSONResponse:
-    del path
+@app.exception_handler(404)
+async def unknown_route(request: Request, exc: Exception) -> JSONResponse:
+    """Keep the {error, message} shape for unrouted paths under either prefix.
+
+    This only fires on a raised 404 (no matching route). The endpoints above
+    return their JSONResponses directly rather than raising, so a genuine
+    `not_found` from /api/info still carries its own message.
+    """
+    del request, exc
     return JSONResponse(status_code=404, content={"error": "not_found", "message": "Unknown endpoint."})
