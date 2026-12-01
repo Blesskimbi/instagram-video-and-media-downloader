@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>McLevi Down — Download Instagram Reels &amp; Videos in HD</title>
+    <meta
+      name="description"
+      content="Paste a public Instagram Reel or post link and download the video as an MP4 in original quality. Free, no sign-up, works on phone and desktop."
+    />
+    <meta name="theme-color" content="#130F02" />
+    <link rel="canonical" href="https://mclevi-down.vercel.app/" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="McLevi Down" />
+    <meta property="og:title" content="McLevi Down — Download Instagram Reels &amp; Videos in HD" />
+    <meta
+      property="og:description"
+      content="Paste a public Instagram Reel or post link and download the video as an MP4 in original quality."
+    />
+    <meta property="og:url" content="https://mclevi-down.vercel.app/" />
+    <meta property="og:image" content="/og-image.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="McLevi Down — Download Instagram Reels &amp; Videos in HD" />
+    <meta
+      name="twitter:description"
+      content="Paste a public Instagram Reel or post link and download the video as an MP4 in original quality."
+    />
+    <meta name="twitter:image" content="/og-image.svg" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Resolve the theme before first paint so there is no flash of the wrong
+      // palette. Storage can throw (private mode, blocked site data), so the
+      // whole thing is guarded and falls back to the dark default.
+      (function () {
+        try {
+          var stored = localStorage.getItem('mclevi-theme');
+          if (stored === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

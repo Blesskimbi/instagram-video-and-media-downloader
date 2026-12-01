@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink text-cream antialiased transition-colors duration-300;
+    /* `.dark` is the default on <html>; the light theme is the opt-in. */
+  }
+
+  html:not(.dark) body {
+    @apply bg-cream text-ink;
+  }
+
+  /* Headings: plain Inter, semibold, slightly tightened. No display serif. */
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-[-0.02em];
+  }
+
+  /* A single consistent focus ring for every interactive element. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-flame ring-offset-2 ring-offset-ink;
+  }
+
+  html:not(.dark) :focus-visible {
+    @apply ring-offset-cream;
+  }
+
+  ::selection {
+    @apply bg-flame text-cream;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-white/10 bg-white/[0.04];
+  }
+
+  html:not(.dark) .card {
+    @apply border-cream-200 bg-cream-100/70;
+  }
+
+  /*
+   * The link field. It has to read as an input at a glance, so it carries a
+   * surface lifted off the page plus a real border -- the earlier cream-on-
+   * cream pill was nearly invisible.
+   */
+  .field {
+    @apply border border-white/25 bg-white/[0.08] shadow-sm transition-colors;
+  }
+
+  .field:hover {
+    @apply border-white/35;
+  }
+
+  .field:focus-within {
+    @apply border-flame bg-white/[0.11];
+  }
+
+  html:not(.dark) .field {
+    @apply border-ink/20 bg-white shadow-md;
+  }
+
+  html:not(.dark) .field:focus-within {
+    @apply border-flame/70;
+  }
+
+  /* Pill buttons: full radius, medium-weight label. */
+  .btn-accent {
+    @apply rounded-pill bg-flame font-medium text-white transition-all duration-200;
+    @apply hover:bg-flame-600 active:scale-[0.98];
+    @apply disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-flame disabled:active:scale-100;
+  }
+
+  .btn-outline {
+    @apply rounded-pill border border-cream/25 bg-transparent font-medium text-cream transition-colors;
+    @apply hover:bg-cream/10;
+  }
+
+  html:not(.dark) .btn-outline {
+    @apply border-ink/20 text-ink hover:bg-ink/[0.05];
+  }
+
+  .accent-text {
+    @apply text-flame;
+  }
+
+  .muted {
+    @apply text-sand;
+  }
+
+  html:not(.dark) .muted {
+    @apply text-ink-600;
+  }
+}
+
+/* Honour a reduced-motion preference everywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
